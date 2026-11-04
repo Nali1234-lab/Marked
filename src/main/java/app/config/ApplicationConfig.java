@@ -97,10 +97,9 @@ public class ApplicationConfig {
                             path.equals("/auth/register") ||
                             path.equals("/auth/login") ||
                             (path.startsWith("/products") && method.equals("GET")) ||
-                            (path.startsWith("/custom-products/") && path.endsWith("/preview") && method.equals("POST"));
-
+                            (path.startsWith("/custom-products/") && path.endsWith("/preview")
+                                    && method.equals("POST"));
             if (isPublic) return;
-
             // Alt andet kræver et gyldigt JWT-token
             String authHeader = ctx.header("Authorization");
             if (authHeader == null || !authHeader.startsWith("Bearer ")) {

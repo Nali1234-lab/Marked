@@ -37,7 +37,7 @@ public abstract class BaseTest {
         Configuration configuration = new Configuration();
         configuration.setProperties(props);
 
-        // Registrer alle dine entities
+        // Registrer alle entities
         configuration.addAnnotatedClass(Customer.class);
         configuration.addAnnotatedClass(Order.class);
         configuration.addAnnotatedClass(OrderItem.class);

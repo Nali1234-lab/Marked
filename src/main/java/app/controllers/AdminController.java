@@ -1,5 +1,4 @@
 package app.controllers;
-
 import app.dtos.*;
 import app.dtos.CreateCategoryRequest;
 import app.dtos.CreateProductRequest;
@@ -10,10 +9,8 @@ import app.exceptions.ApiException;
 import app.services.CatalogService;
 import app.services.OrderService;
 import io.javalin.http.Context;
-
 import java.util.ArrayList;
 import java.util.List;
-
 public class AdminController {
 
     private final CatalogService catalogService = new CatalogService();

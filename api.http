@@ -26,7 +26,7 @@ GET http://localhost:7070/api/customers/3
 GET http://localhost:7070/api/products
 
 ### 5. GET /api/health (forvent 200 — stadig offentlig)
-GET http://localhost:7070/api/auth/healthcheck
+GET http://localhost:7070/api/health
 
 ### Login
 POST http://localhost:7070/api/auth/login
@@ -491,4 +491,132 @@ Content-Type: application/json
 ###
 GET https://marked.rozh.dk/api/admin/orders
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiMSIsInJvbGUiOiJBRE1JTiIsImVtYWlsIjoiREVQQHRlc3QuZGsiLCJpYXQiOjE3OTMzMTA5ODAsImV4cCI6MTc5MzMzOTc4MH0.iRgbUoGx8w7MGD7AxYdHOfFXEiMA_KjGdvSk-mlBAnk
+
+
+// design en t-shirt lokal i 6 trin.
+###
+// tjek om custom.
+GET http://localhost:7070/api/products
+
+###
+// muligheder
+GET http://localhost:7070/api/products/7
+
+// uden login
+###
+POST http://localhost:7070/api/custom-products/7/configure
+Content-Type: application/json
+
+{
+  "colorId": 1,
+  "materialId": 4,
+  "quantity": 1
+}
+###
+POST http://localhost:7070/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ali@test.dk",
+  "password": "hemmelig123"
+}
+###
+// uden token
+POST http://localhost:7070/api/custom-products/7/configure
+Content-Type: application/json
+
+{
+  "colorId": 1,
+  "materialId": 4,
+  "quantity": 1
+}
+
+###
+// med token og en id der ikke i db for color
+POST http://localhost:7070/api/custom-products/7/configure
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiMyIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiYWxpQHRlc3QuZGsiLCJpYXQiOjE3OTM3NDEwMDksImV4cCI6MTc5Mzc2OTgwOX0.L6JrZJM5rnHpGIXFrJSUjSyZRS40oLuVE70zNtBTLkk
+Content-Type: application/json
+
+{
+  "colorId": 99,
+  "materialId": 4,
+  "quantity": 1
+}
+
+###
+// med token happyPath
+POST http://localhost:7070/api/custom-products/7/configure
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiMyIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiYWxpQHRlc3QuZGsiLCJpYXQiOjE3OTM3NDEwMDksImV4cCI6MTc5Mzc2OTgwOX0.L6JrZJM5rnHpGIXFrJSUjSyZRS40oLuVE70zNtBTLkk
+Content-Type: application/json
+
+{
+  "colorId": 2,
+  "materialId": 4,
+  "quantity": 10
+}
+
+###
+POST http://localhost:7070/api/cart/items
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiMyIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiYWxpQHRlc3QuZGsiLCJpYXQiOjE3OTM3NDEwMDksImV4cCI6MTc5Mzc2OTgwOX0.L6JrZJM5rnHpGIXFrJSUjSyZRS40oLuVE70zNtBTLkk
+Content-Type: application/json
+
+{
+  "configurationId":11,
+  "quantity": 10
+}
+
+###
+GET http://localhost:7070/api/cart
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiMyIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiYWxpQHRlc3QuZGsiLCJpYXQiOjE3OTM3NDEwMDksImV4cCI6MTc5Mzc2OTgwOX0.L6JrZJM5rnHpGIXFrJSUjSyZRS40oLuVE70zNtBTLkk
+
+
+
+###
+// ny customer
+POST http://localhost:7070/api/auth/register
+Content-Type: application/json
+
+{
+  "name": " faraz",
+  "email": "faraz@test.dk",
+  "password": "123456"
+}
+
+###
+// login token
+POST http://localhost:7070/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "faraz@test.dk",
+  "password": "123456"
+}
+
+###
+GET http://localhost:7070/api/products/7
+
+###
+POST http://localhost:7070/api/custom-products/7/configure
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiNSIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiZmFyYXpAdGVzdC5kayIsImlhdCI6MTc5Mzc0NjU5NywiZXhwIjoxNzkzNzc1Mzk3fQ.CCANtWqkyMqj8vnO9DXrWX0iOec7fExthc21fytJqj0
+Content-Type: application/json
+
+{
+  "colorId": 1,
+  "materialId": 4,
+  "quantity": 3
+}
+###
+// sæt ind i kurven
+POST http://localhost:7070/api/cart/items
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiNSIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiZmFyYXpAdGVzdC5kayIsImlhdCI6MTc5Mzc0NjU5NywiZXhwIjoxNzkzNzc1Mzk3fQ.CCANtWqkyMqj8vnO9DXrWX0iOec7fExthc21fytJqj0
+Content-Type: application/json
+
+{
+  "configurationId": 13,
+  "quantity": 3
+}
+
+###
+GET http://localhost:7070/api/cart
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJtYXJrZWQtYXBpIiwic3ViIjoiNSIsInJvbGUiOiJDVVNUT01FUiIsImVtYWlsIjoiZmFyYXpAdGVzdC5kayIsImlhdCI6MTc5Mzc0NjU5NywiZXhwIjoxNzkzNzc1Mzk3fQ.CCANtWqkyMqj8vnO9DXrWX0iOec7fExthc21fytJqj0
 
