@@ -58,6 +58,9 @@ public class ApplicationConfig {
                 config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
             }
 
+            config.router.apiBuilder(routes.getRoutes());
+        });
+
         // 1. Exception handlers
         app.exception(ApiException.class, (e, ctx) -> {
             ctx.status(e.getCode()).json(java.util.Map.of(
