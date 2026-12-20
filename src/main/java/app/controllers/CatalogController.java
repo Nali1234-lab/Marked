@@ -11,13 +11,15 @@ import io.javalin.http.Context;
 
 import java.util.ArrayList;
 import java.util.List;
+import app.daos.CategoryDAO;
+import java.util.Map;
 
 public class CatalogController {
 
     private final ProductDAO productDAO = new ProductDAO();
     private final VariantDAO variantDAO = new VariantDAO();
     private final ProductConfigurationDAO configDAO = new ProductConfigurationDAO();
-
+    private final CategoryDAO categoryDAO = new CategoryDAO();
     // Opdateret: Kan filtrere efter kategoriId
     public void getAll(Context ctx) {
         String categoryIdParam = ctx.queryParam("categoryId");
@@ -49,7 +51,13 @@ public class CatalogController {
         }
         ctx.json(ProductDetailsDTO.from(product));
     }
-
+    public void getCategories(Context ctx) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Category c : categoryDAO.getAll()) {
+            result.add(Map.of("id", c.getId(), "name", c.getName()));
+        }
+        ctx.json(result);
+    }
     // NY: Se alle varer på tilbud
     public void getVariantsOnSale(Context ctx) {
         List<Variant> variants = variantDAO.getOnSale();

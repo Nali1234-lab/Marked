@@ -1,5 +1,6 @@
 package app.routes;
 
+import app.controllers.CatalogController;
 import app.controllers.HealthController;
 import io.javalin.apibuilder.EndpointGroup;
 
@@ -17,10 +18,10 @@ public class Routes {
         return () -> {
             // Opret instansen øverst i klassen (hvis den ikke er der)
             final HealthController healthController = new HealthController();
-
+            final CatalogController catalogController = new CatalogController();
 // Inde i getRoutes():
             get("/health", healthController::healthCheck);
-
+            get("/categories", catalogController::getCategories);
             // Ruterne
             path("/auth", customerRoute.getAuthRoutes());
             path("/customers", customerRoute.getCustomerRoutes());

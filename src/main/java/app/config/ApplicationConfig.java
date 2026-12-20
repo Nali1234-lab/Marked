@@ -47,6 +47,13 @@ public class ApplicationConfig {
                 mapper.disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
             }));
 
+            // CORS: lader frontend på :5173 kalde backend
+            if (cors) {
+                config.bundledPlugins.enableCors(corsConfig -> {
+                    corsConfig.addRule(rule -> rule.allowHost("http://localhost:5173"));
+                });
+            }
+
             config.router.apiBuilder(routes.getRoutes());
         });
 
@@ -68,16 +75,7 @@ public class ApplicationConfig {
             });
         }
 
-        // 2. CORS
-        if (cors) {
-            app.before(ctx -> {
-                ctx.header("Access-Control-Allow-Origin", "*");
-                ctx.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-                ctx.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
-            });
-        }
-
-        // 3. Auth middleware
+        // 2. Auth middleware
         app.before(ctx -> {
             String path = ctx.path();
 
@@ -96,10 +94,12 @@ public class ApplicationConfig {
                     path.equals("/health") ||
                             path.equals("/auth/register") ||
                             path.equals("/auth/login") ||
+                            (path.startsWith("/categories") && method.equals("GET")) ||
                             (path.startsWith("/products") && method.equals("GET")) ||
                             (path.startsWith("/custom-products/") && path.endsWith("/preview")
                                     && method.equals("POST"));
             if (isPublic) return;
+
             // Alt andet kræver et gyldigt JWT-token
             String authHeader = ctx.header("Authorization");
             if (authHeader == null || !authHeader.startsWith("Bearer ")) {
@@ -110,7 +110,7 @@ public class ApplicationConfig {
             Long customerId = JwtUtil.getCustomerId(token);
             String role = JwtUtil.getRole(token);
 
-            // NY: Kræv ADMIN-rolle for /admin-stier
+            // Kræv ADMIN-rolle for /admin-stier
             if (path.startsWith("/admin") && !role.equals("ADMIN")) {
                 throw new ApiException(403, "Kun administratorer har adgang til dette endpoint");
             }
