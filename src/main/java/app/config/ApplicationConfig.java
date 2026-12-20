@@ -47,15 +47,16 @@ public class ApplicationConfig {
                 mapper.disable(com.fasterxml.jackson.databind.SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
             }));
 
-            // CORS: lader frontend på :5173 kalde backend
+            // CORS: lader frontend (lokalt og deployet) kalde backend
             if (cors) {
                 config.bundledPlugins.enableCors(corsConfig -> {
-                    corsConfig.addRule(rule -> rule.allowHost("http://localhost:5173"));
+                    corsConfig.addRule(rule -> rule.allowHost(
+                            "http://localhost:5173",
+                            "https://shop.rozh.dk"
+                    ));
                 });
+                config.bundledPlugins.enableHttpAllowedMethodsOnRoutes();
             }
-
-            config.router.apiBuilder(routes.getRoutes());
-        });
 
         // 1. Exception handlers
         app.exception(ApiException.class, (e, ctx) -> {
